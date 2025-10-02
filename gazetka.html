@@ -1,0 +1,124 @@
+<!doctype html> 
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <title>Gazetka o ciągnikach</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 20px; 
+      background: linear-gradient(to bottom, #8B0000 50%, #000000 50%);
+      color: #fff;
+    }
+    h1 { text-align: center; margin: 10px 0; color: #fff; }
+    .author { text-align: center; font-size: 14px; margin-bottom: 15px; font-style: italic; }
+    .accordion { width: 100%; max-width: 900px; margin: auto; }
+    .accordion-item { background: rgba(255,255,255,0.1); border: 1px solid #ccc; margin-bottom: 10px; border-radius: 5px; overflow: hidden; }
+    .accordion-title { padding: 15px; font-size: 18px; font-weight: bold; background: rgba(255,255,255,0.2); cursor: pointer; }
+    .accordion-title:hover { background: rgba(255,255,255,0.3); }
+    .accordion-content { display: none; padding: 15px; }
+    .accordion-content ul { margin: 0; padding-left: 20px; }
+    .accordion-content li { margin-bottom: 6px; }
+    .active .accordion-content { display: block; }
+    button.read, button.stop { 
+      margin-top: 10px; 
+      margin-right: 5px;
+      padding: 8px 12px; 
+      border: none; 
+      border-radius: 5px; 
+      background: #ff4444; 
+      color: white; 
+      cursor: pointer; 
+    }
+    button.read:hover, button.stop:hover { background: #cc0000; }
+  </style>
+</head>
+<body>
+  <h1>Gazetka o ciągnikach</h1>
+  <div class="author">Made by Placebo333</div>
+
+  <div class="accordion">
+
+    <!-- Ursus -->
+    <div class="accordion-item">
+      <div class="accordion-title">Ursus</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Polska marka z ponad 120-letnią tradycją.</li>
+          <li>Nazwa oznacza „niedźwiedź”.</li>
+          <li>Początki sięgają 1893 roku w Warszawie.</li>
+          <li>Najpopularniejsze modele: C-330, C-360.</li>
+          <li>Były symbolem polskiej wsi.</li>
+          <li>Eksportowane do wielu krajów świata.</li>
+          <li>Charakteryzowały się prostą konstrukcją.</li>
+          <li>Łatwo dostępne części zamienne.</li>
+          <li>Produkowane m.in. w Warszawie i Lublinie.</li>
+          <li>Modele licencyjne Massey Ferguson w PRL.</li>
+          <li>Ursus 914 był jednym z mocniejszych modeli.</li>
+          <li>Produkcja obejmowała też autobusy i pojazdy wojskowe.</li>
+          <li>Firma miała trudności finansowe po 2000 roku.</li>
+          <li>Ursusy są kolekcjonowane przez pasjonatów.</li>
+          <li>Do dziś spotykane na polach.</li>
+        </ul>
+        <button class="read">Czytaj na głos</button><button class="stop">Zatrzymaj</button>
+      </div>
+    </div>
+
+    <!-- (pozostałe ciągniki jak w poprzednim kodzie, skrócone dla czytelności) -->
+
+    <!-- To Narazie Tyle -->
+    <div class="accordion-item">
+      <div class="accordion-title">To Narazie Tyle</div>
+      <div class="accordion-content">
+        <ul>
+          <li>Dziękujemy za przeczytanie gazetki o ciągnikach 🚜</li>
+          <li>W kolejnych wersjach mogą pojawić się nowe marki i ciekawostki.</li>
+          <li>Mamy nadzieję, że zestawienie Ci się spodobało.</li>
+          <li>To na razie tyle – do następnego razu!</li>
+        </ul>
+        <button class="read">Czytaj na głos</button>
+        <button class="stop">Zatrzymaj</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let voices = [];
+    function setVoices() {
+      voices = speechSynthesis.getVoices();
+    }
+    setVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = setVoices;
+    }
+
+    document.querySelectorAll(".accordion-title").forEach((title) => {
+      title.addEventListener("click", () => {
+        title.parentElement.classList.toggle("active");
+      });
+    });
+
+    document.querySelectorAll(".accordion-item").forEach((item) => {
+      const readBtn = item.querySelector(".read");
+      const stopBtn = item.querySelector(".stop");
+      const text = item.querySelector(".accordion-content").innerText;
+
+      readBtn.addEventListener("click", () => {
+        speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const plVoice = voices.find(v => v.lang === "pl-PL") || voices[0];
+        if (plVoice) utter.voice = plVoice;
+        utter.pitch = 1;
+        utter.rate = 0.85;
+        speechSynthesis.speak(utter);
+      });
+
+      stopBtn.addEventListener("click", () => {
+        speechSynthesis.cancel();
+      });
+    });
+  </script>
+</body>
+</html>
